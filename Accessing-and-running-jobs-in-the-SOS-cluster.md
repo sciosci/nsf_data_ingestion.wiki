@@ -32,6 +32,7 @@ findspark.init()
 3) Create `SparkConf` object. _Please be mindful that there are several users using the system_ You can request more than the example below
 
 ```python
+import pyspark
 conf = pyspark.SparkConf().\
     setAppName('test_app').\
     set('spark.yarn.appMasterEnv.PYSPARK_PYTHON', '/home/deacuna/anaconda3/bin/python').\
@@ -68,4 +69,10 @@ There is a Hadoop File system in the SOS cluster. For example, you can access th
 pubmed_df = sqlContext.read.parquet('/user/deacuna/s2/medline_lastview.parquet')
 # then, display the first couple of entries
 pubmed_df.show()
+```
+
+Remember to release the resources at the end of your script:
+
+```python
+sc.stop()
 ```
