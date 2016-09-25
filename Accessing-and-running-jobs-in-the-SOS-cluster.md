@@ -1,0 +1,61 @@
+# SOS Cluster
+
+The Science of Science cluster provides access to Hadoop and Spark. It currently has 6 computers totalling 176 cores and 386 GB of RAM.
+
+# Access
+
+## Jupyterhub
+
+There is a [Jupyterhub](https://github.com/jupyterhub/jupyterhub) instance running in https://ist-deacuna-s1.syr.edu:8000. This address has a self-signed SSL certificate and therefore browsers will warn you that it is not secure. You should ignore this warning and continue to the website.
+
+The Jupyterhub server will ask you for the username and password that you have in the S1 server. The encryption with SSL will prevent people spying on the network to see that information. Once logged in, you will see your home directory and you will be able to create Jupyter notebooks.
+
+Currently, there are two _kernels_ available to lunch:
+
+1. Python 3.5
+2. Scala 2.11
+
+# Spark on Jupyter notebook with Python kernel
+
+To connect to the cluster within a Jupyter notebook, follow these steps:
+
+1) Set the `SPARK_HOME` environmental variable to `/opt/cloudera/parcels/CDH-5.8.0-1.cdh5.8.0.p0.42/lib/spark`
+```python
+import os
+os.environ['SPARK_HOME'] ="/opt/cloudera/parcels/CDH-5.8.0-1.cdh5.8.0.p0.42/lib/spark"
+```
+2) Find Spark package and configurations in the system
+```python
+import findspark
+findspark.init()
+```
+3) Create `SparkConf` object. _Please be mindful that there are several users using the system_ You can request more than the example below
+
+```python
+conf = pyspark.SparkConf().\
+    setAppName('test_app').\
+    set('spark.yarn.appMasterEnv.PYSPARK_PYTHON', '/home/deacuna/anaconda3/bin/python').\
+    set('spark.yarn.appMasterEnv.PYSPARK_DRIVER_PYTHON', '/home/deacuna/anaconda3/bin/python').\
+    setMaster('yarn-client').\
+    set('executor.memory', '500m').\
+    set('spark.yarn.executor.memoryOverhead', '4098').\
+    set('spark.sql.codegen', 'true').\
+    set('spark.yarn.executor.memory', '500m').\
+    set('yarn.scheduler.minimum-allocation-mb', '500m').\
+    set('spark.dynamicAllocation.maxExecutors', '3').\
+    set('jars', 'hdfs://eggs/graphframes-0.1.0-spark1.6.jar').\
+    set('spark.driver.maxResultSize', '4g')
+```
+
+The most important option is to limit the number of executors `spark.dynamicAllocation.maxExecutors` and the memory used by each executor `executor.memory`. You can increase these values, but again be mindful of other users.
+
+4) Create the Spark context and Hive context from these configurations
+
+```python
+from pyspark.sql import SQLContext, HiveContext
+sc = pyspark.SparkContext(conf=conf)
+sqlContext = HiveContext(sc)
+```
+After running these lines, you should be able to access the dashboard http://ist-deacuna-s1.syr.edu:4040 
+
+You can now use the `sc` variable to access the cluster.
