@@ -20,6 +20,8 @@ Now, we can put this `egg` file into Hadoop DFS using
 hdfs dfs -put pubmed_parser-0.1.dev0-py3.5.egg /user/deacuna/eggs/
 ```
 
+You can list all `eggs` file using `hdfs dfs -ls /user/deacuna/eggs/` 
+
 And in Spark notebook, we can add this following line to include `egg` file
 
 ```python
