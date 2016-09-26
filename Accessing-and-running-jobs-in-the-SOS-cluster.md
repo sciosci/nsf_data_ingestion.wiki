@@ -10,7 +10,7 @@ There is a [Jupyterhub](https://github.com/jupyterhub/jupyterhub) instance runni
 
 The Jupyterhub server will ask you for the username and password that you have in the S1 server. The encryption with SSL will prevent people spying on the network to see that information. Once logged in, you will see your home directory and you will be able to create Jupyter notebooks.
 
-Currently, there are two _kernels_ available to lunch:
+Currently, there are two _kernels_ available to launch:
 
 1. Python 3.5
 2. Scala 2.11
