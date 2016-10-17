@@ -61,6 +61,23 @@ After running these lines, you should be able to access the dashboard http://ist
 
 You can now use the `sc` variable to access the cluster.
 
+## Hadoop Distributed File System (HDFS)
+
+There is a Hadoop File system in the SOS cluster. For example, you can access the `PUBMED` publications as follows
+
+```python
+pubmed_df = sqlContext.read.parquet('/user/deacuna/s2/medline_lastview.parquet')
+# then, display the first couple of entries
+pubmed_df.show()
+```
+
+Remember to release the resources at the end of your script:
+
+```python
+sc.stop()
+```
+
+
 ## Launch Spark 2.0
 
 Cloudera recently released a version of [Spark 2.0](https://spark.apache.org/docs/2.0.0/) that installed in the cluster. 
@@ -91,21 +108,4 @@ There is no more `SparkContext` and `SQLContext`. Now, it's all `SparkSession`. 
 
 ```python
 medline_df = spark.read.parquet("/user/deacuna/s2/medline_lastview.parquet")
-```
-
-
-## Hadoop Distributed File System (HDFS)
-
-There is a Hadoop File system in the SOS cluster. For example, you can access the `PUBMED` publications as follows
-
-```python
-pubmed_df = sqlContext.read.parquet('/user/deacuna/s2/medline_lastview.parquet')
-# then, display the first couple of entries
-pubmed_df.show()
-```
-
-Remember to release the resources at the end of your script:
-
-```python
-sc.stop()
 ```
