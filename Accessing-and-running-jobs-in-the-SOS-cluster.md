@@ -61,6 +61,39 @@ After running these lines, you should be able to access the dashboard http://ist
 
 You can now use the `sc` variable to access the cluster.
 
+## Launch Spark 2.0
+
+Cloudera recently released a version of [Spark 2.0](https://spark.apache.org/docs/2.0.0/) that installed in the cluster. 
+
+To run it, you need to specify a different `SPARK_HOME`:
+
+```python
+import os
+os.environ['SPARK_HOME'] ="/opt/cloudera/parcels/SPARK2/lib/spark2"
+import findspark
+findspark.init()
+```
+
+And to launch cluster, the options are different now
+
+```python
+from pyspark.sql import SparkSession
+
+spark = SparkSession.builder.\
+    appName("MEDLINE-TFIDF").\
+    enableHiveSupport().\
+    config('spark.yarn.appMasterEnv.PYSPARK_PYTHON', '/home/deacuna/anaconda3/bin/python').\
+    config('spark.yarn.appMasterEnv.PYSPARK_DRIVER_PYTHON', '/home/deacuna/anaconda3/bin/python').\
+    getOrCreate()
+```
+
+There is no more `SparkContext` and `SQLContext`. Now, it's all `SparkSession`. For example, you can use `spark` to read from a parquet file
+
+```python
+medline_df = spark.read.parquet("/user/deacuna/s2/medline_lastview.parquet")
+```
+
+
 ## Hadoop Distributed File System (HDFS)
 
 There is a Hadoop File system in the SOS cluster. For example, you can access the `PUBMED` publications as follows
