@@ -7,6 +7,7 @@ fdisk /dev/sdc
 ```
 
 And 
+
 1. select “add new partition”
 1. select “primary partition”
 1. select “1 partition”
