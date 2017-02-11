@@ -1,4 +1,4 @@
-One research computer has added a new disk to your computer, list the disks with `fdisk -l` to find its location in `/dev/`.
+Once research computing has added a new disk to your node, list the disks with `fdisk -l` to find its location in `/dev/`.
 
 Assuming that the new disk is in `/dev/sdc` then run:
 
