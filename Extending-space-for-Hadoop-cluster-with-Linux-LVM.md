@@ -8,11 +8,11 @@ fdisk /dev/sdc
 
 And 
 
-1. select “add new partition”
+1. select “add new partition” (option `n`)
 1. select “primary partition”
 1. select “1 partition”
 1. select first to last sections (default values if using all disk)
-1. select type of partition: Linux LVM (option 8e)
+1. select change the partition's system id (option `t`) type of partition: Linux LVM (option 8e)
 1. write partition table with “w”
 
 check that it created it successfully:
