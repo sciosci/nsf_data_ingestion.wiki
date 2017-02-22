@@ -13,8 +13,10 @@ Cloudera's Spark distribution lags behind the official distributions of Spark. F
 4. Find the version of Hadoop that Cloudera uses by running `hadoop version`. Typically, this would something like `Hadoop 2.6.0-cdh5.9.1`, where `2.6.0` is the Hadoop version and `cdh5.9.1` is the Cloudera version.
 5. Install `maven` (you can see how to do this http://maven.apache.org/install.html)
 6. Assuming that the version of Hadoop returned by the system is `2.6.0-cdh5.9.1`, then run the following command
-```
-./dev/make-distribution.sh --name cdh5.9.1 -Pyarn -Phadoop-2.6 -Phadoop-provided -Dhadoop.version=2.6.0-cdh5.9.1 -Phive -Phive-thriftserver
+``` bash
+./dev/make-distribution.sh --name cdh5.9.1 -Pyarn \
+-Phadoop-2.6 -Phadoop-provided \
+-Dhadoop.version=2.6.0-cdh5.9.1 -Phive -Phive-thriftserver
 ```
 replacing the versions accordingly
 7. 
