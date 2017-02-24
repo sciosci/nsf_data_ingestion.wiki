@@ -144,3 +144,33 @@ where:
 2. `spark.driver.memory` would be the memory allocated to the driver (when you need to manipulate big datasets in the client for example)
 3. `spark.driver.maxResultSize` if the executor need to return a big dataset, you want to increase this value (e.g., after doing an `rdd.collect()`
 4. `spark.dynamicAllocation.maxExecutors` how many executors maximum you want Yarn to allocate. **please be mindful of other people using the cluster**
+
+## Using external packages
+
+Sometimes you want to extend the capabilities of Spark by loading custom packages on demand. For example, one useful such package is spark-xml (https://github.com/databricks/spark-xml) or graphframes (https://graphframes.github.io/index.html).
+
+To load this packages, you need to modify the environmental variable `PYSPARK_SUBMIT_ARGS` in the following way. For example, if you want to read XML files, you need the package spark-xml. You need to run the following lines *before* creating the Spark session:
+
+```python
+import os
+import findspark
+os.environ['PYSPARK_SUBMIT_ARGS'] = "--packages com.databricks:spark-xml_2.11:0.4.1 pyspark-shell"
+findspark.init('/opt/spark-2.1.0-bin-cdh5.9.1/')
+
+spark = SparkSession.builder.\
+    appName("MEDLINE-TFIDF").\
+    enableHiveSupport().\
+    config('spark.yarn.appMasterEnv.PYSPARK_PYTHON', '/home/deacuna/anaconda3/bin/python').\
+    config('spark.yarn.appMasterEnv.PYSPARK_DRIVER_PYTHON', '/home/deacuna/anaconda3/bin/python').\
+    getOrCreate()
+```
+
+Now, you would be able to read XML files in HDFS as follows:
+
+```python
+df = spark.read.format('com.databricks.spark.xml').options(rowTag='book').load('books.xml')
+```
+
+Read more about other options of Spark XML here https://github.com/databricks/spark-xml
+
+
