@@ -109,3 +109,37 @@ There is no more `SparkContext` and `SQLContext`. Now, it's all `SparkSession`. 
 ```python
 medline_df = spark.read.parquet("/user/deacuna/s2/medline_lastview.parquet")
 ```
+
+## Launch custom Spark 2.1
+
+Spark 2.1 is not officially supported by Cloudera at all. But there is a custom version in the cluster that can be used. To access this version, simply change the path to the `SPARK_HOME` while calling `findspark.init` as follows:
+
+```python
+import findspark
+findspark.init('/opt/spark-2.1.0-bin-cdh5.9.1/')
+```
+
+and then create the Spark context as follows:
+
+```python
+from pyspark.sql import SparkSession
+spark = SparkSession.builder.getOrCreate()
+```
+
+If you are running out of memory in the driver or executor, or you need to return more memory to the driver, you can ask for more resources to Yarn as follows (but please be gentle):
+
+```python
+from pyspark.sql import SparkSession
+spark = SparkSession.builder.\
+    config('spark.executor.memory', '5g').\
+    config('spark.driver.memory', '5g').\
+    config('spark.driver.maxResultSize', '3g').\
+    config('spark.dynamicAllocation.maxExecutors', 20).\
+getOrCreate()
+```
+
+where:
+1. `spark.executor.memory` would be the memory allocated to each executor
+2. `spark.driver.memory` would be the memory allocated to the driver (when you need to manipulate big datasets in the client for example)
+3. `spark.driver.maxResultSize` if the executor need to return a big dataset, you want to increase this value (e.g., after doing an `rdd.collect()`
+4. `spark.dynamicAllocation.maxExecutors` how many executors maximum you want Yarn to allocate. **please be mindful of other people using the cluster**
