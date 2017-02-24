@@ -139,6 +139,7 @@ getOrCreate()
 ```
 
 where:
+
 1. `spark.executor.memory` would be the memory allocated to each executor
 2. `spark.driver.memory` would be the memory allocated to the driver (when you need to manipulate big datasets in the client for example)
 3. `spark.driver.maxResultSize` if the executor need to return a big dataset, you want to increase this value (e.g., after doing an `rdd.collect()`
