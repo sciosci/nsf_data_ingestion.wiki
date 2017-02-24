@@ -154,21 +154,17 @@ To load this packages, you need to modify the environmental variable `PYSPARK_SU
 ```python
 import os
 import findspark
-os.environ['PYSPARK_SUBMIT_ARGS'] = "--packages com.databricks:spark-xml_2.11:0.4.1 pyspark-shell"
+os.environ['PYSPARK_SUBMIT_ARGS'] = \
+    "--packages com.databricks:spark-xml_2.11:0.4.1 pyspark-shell"
 findspark.init('/opt/spark-2.1.0-bin-cdh5.9.1/')
-
-spark = SparkSession.builder.\
-    appName("MEDLINE-TFIDF").\
-    enableHiveSupport().\
-    config('spark.yarn.appMasterEnv.PYSPARK_PYTHON', '/home/deacuna/anaconda3/bin/python').\
-    config('spark.yarn.appMasterEnv.PYSPARK_DRIVER_PYTHON', '/home/deacuna/anaconda3/bin/python').\
-    getOrCreate()
+spark = SparkSession.builder.getOrCreate()
 ```
 
 Now, you would be able to read XML files in HDFS as follows:
 
 ```python
-df = spark.read.format('com.databricks.spark.xml').options(rowTag='book').load('books.xml')
+df = spark.read.format('com.databricks.spark.xml').\
+    options(rowTag='book').load('books.xml')
 ```
 
 Read more about other options of Spark XML here https://github.com/databricks/spark-xml
