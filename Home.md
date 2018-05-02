@@ -7,7 +7,6 @@ To start, you can look at the documentation on how to connect and run things on 
 # Members
 
 - [Daniel Acuna](http://acuna.io) (PI)
-- [Titipat Achakulvisut]() (Northwestern University, Collaborator)
 
 # Faculty Assistants
 
